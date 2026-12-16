@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mirror Rush V4 • Reflex Arena</title>
+<title>Mirror Rush V8 • Reflex Arena</title>
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
 :root{color-scheme:dark;--ice:#5cfbea;--signal:var(--ice);--rose:#ff67a3;--line:#ffffff24;--dim:#a3afc7}
@@ -93,26 +93,116 @@ main{padding:0 2vw}header{height:65px}header strong{font-size:15px}.logo{width:2
 }
 @media(max-width:550px){#levels button{padding:8px}#desc{max-width:280px;min-height:42px}#menu{padding:10px 0}#rules{font-size:13px}#board div:nth-child(n+3){display:none}.duo .card p{font-size:12px}.duo .card .big{font-size:32px}}
 @media(max-height:760px) and (min-width:821px){#field{min-height:485px;gap:7px}h1{font-size:12vh}#playbar{margin:8px 0}#select{margin:10px 0 6px}.card .big{font-size:44px}#results h2{font-size:38px}.card{padding:8px}}
+#learn{background:transparent;border:0;text-decoration:underline;text-underline-offset:4px;color:var(--ice);font-size:14px;padding:10px}
+#trainer{width:min(480px,94vw);padding:clamp(16px,4vw,28px);background:linear-gradient(150deg,#181d3a,#080c20)}
+#trainer .mini{color:#b7c4e0}
+#trainer h2{margin:20px 0 6px;font-size:clamp(26px,6vw,40px)}
+#trainer p{margin:8px 0 18px;font-size:15px}
+#tryKeys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#tryKeys button{padding:16px 0;font-size:24px;font-weight:900;background:#222844}
+#tryKeys b{display:block;height:38px;font-size:26px}
+#tryKeys .lit{background:var(--tone);color:#080c20;box-shadow:0 0 22px color-mix(in srgb,var(--tone) 30%,transparent)}
+#trainer button:focus-visible,#learn:focus-visible{outline:2px solid white;outline-offset:3px}
+#trainer #hint{min-height:50px;margin:16px 0 0}
+#learnClose{padding:7px 12px}
+#trainStart{width:100%;padding:14px}
+
+#cupBox{width:min(675px,95vw);max-width:95vw;padding:clamp(14px,3vw,26px);background:linear-gradient(130deg,#191f42,#090c1b)}
+#cupBox h2{font-size:clamp(24px,4vw,40px)}
+#cupBox p{margin:10px 0;font-size:14px}
+#cupNote,#cupOpen{color:var(--ice)}
+#cupOpen{font-size:14px;background:#161c38;padding:8px 14px}
+#seeds{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:14px 0}
+#seeds label{display:flex;align-items:center;gap:10px;color:var(--dim);font:700 14px monospace}
+#seeds input,select{background:#080d23;color:white;border:1px solid #394568;border-radius:7px;padding:9px}
+#seeds input{width:100%;min-width:0;text-transform:uppercase}
+.tree{display:flex;gap:2%;width:100%;margin:16px auto}
+.tree section{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.tree small{font-size:clamp(9px,1.6vw,13px);letter-spacing:0}
+.match{margin:auto 0;background:#101731;border:1px solid #364065;border-radius:8px;padding:4px 7px;font:700 clamp(11px,2vw,16px) monospace}
+.match div{display:flex;justify-content:space-between;padding:3px 0}
+.match div+div{border-top:1px solid #333955}
+.current{border-color:var(--ice);box-shadow:0 0 15px #5cfbea26}
+#wallTree{max-width:1050px}
+#wallTree .match{font-size:clamp(14px,2.7vh,36px);padding:1vh 1vw}
+body.wall:has(#wallTree:not([hidden])) #live h2{font-size:4vw}
+@media(max-width:500px){.match{padding:4px}.tree small{font-size:9px}#cupBox button{padding:10px;font-size:13px}}
+
+#review{width:min(660px,95vw);max-width:95vw;padding:clamp(14px,3vw,26px);background:linear-gradient(155deg,#1e2245,#090d21)}
+#review h2{font-size:clamp(24px,5vw,40px)}
+#review svg{display:block;width:100%;margin:16px 0 6px;background:repeating-linear-gradient(#121732,#121732 calc(25% - 1px),#303553 25%);border:1px solid var(--line);border-radius:10px}
+#scrub{flex:1;min-width:0;width:100%;padding:0;accent-color:var(--ice)}
+#moment{font-size:13px;color:var(--ice);padding:9px 10px}
+#stamp{font:700 13px monospace;color:#c9d6ee}
+#signal{margin:16px 0 6px;font-size:18px}#margin{font-size:14px;color:#ced6ee;margin-bottom:12px}#track button{padding:5px 14px;font-size:23px}
+#breakdown div{display:grid;grid-template-columns:18% 1fr auto;gap:4px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font:700 clamp(11px,2vw,16px) monospace}
+#review .flex{flex-wrap:wrap}
+#review #track{flex-wrap:nowrap;margin:8px 0 16px}
+#reviewOpen{color:var(--ice)}
+@media(max-width:550px){#results .card{padding:7px}#results .card p{margin:4px 0}#results .analysis{margin:4px 0}#results button{padding:8px;margin:3px}#results h2{font-size:34px}#results .metrics{font-size:13px}#results .card small{margin-bottom:3px}#results .card h3{font-size:19px}#results .big{margin:4px}#cards{margin:8px auto}}
+
+#lessonMap,#route{display:flex;justify-content:center;gap:7px;margin:12px 0}
+.routePad{flex:1;max-width:120px;border:1px solid #57618a;background:#12172e;border-radius:9px;text-align:center;display:grid;gap:4px;padding:9px 0;color:#abb5d6;font:800 18px monospace}
+.routePad small{font-size:10px;letter-spacing:0;color:inherit}
+.routePad.source{background:#ff79b4;color:#1a0614}
+.routePad.goal{background:#5cfbea;color:#081027}
+#guide{display:flex;gap:6px;align-items:center;justify-content:center}
+#learn{text-decoration:none;border:1px solid #60ffec66;border-radius:9px;background:#102e37;margin-right:6px}
+#review{max-height:94dvh}
+#review svg{margin-top:10px;max-height:20vh}
+#review #track{margin:6px 0}
+#signal{margin:6px 0}
+#wallReview{width:92%;text-align:center}
+#wallReview h2{font-size:clamp(26px,5vw,78px);margin:2vh auto}
+#wallReview .routePad{font-size:5vh;max-width:18vw;padding:2vh 0}
+#wallReview small{font-size:clamp(12px,1.6vw,32px)}
+#wallReview .mini{font-size:clamp(12px,2vw,34px)}
+#wallReview p{font:800 clamp(17px,2.5vw,54px) monospace;margin-top:3vh}
+#field:has(#wallReview:not([hidden])) :is(#live,#rail,#wallTree){display:none!important}
+@media(max-width:550px){#review .routePad{padding:5px 0}#review h2{font-size:24px}#review svg{max-height:15vh}#review #track{margin:4px 0}#learn,#cupOpen{font-size:13px;padding:9px}#guide{gap:3px}}
 </style></head>
 <body><main>
 <header><strong><span class="logo"></span> REFLEX ARENA</strong><nav><button id="help">How to play</button><button id="audio">Sound on</button><button id="full">Full screen</button></nav></header>
 <section id="field"><canvas id="sky"></canvas>
-<div class="line mini" id="top"><span id="phase" class="ice">● &nbsp; ARCADE / 04</span><span id="clock">60.0</span><button id="quit" hidden>Exit</button></div>
+<div class="line mini" id="top"><span id="phase" class="ice">● &nbsp; ARCADE / 08</span><span id="clock">60.0</span><button id="quit" hidden>Exit</button></div>
 <div id="menu"><h1>MIRROR <span>RUSH</span></h1>
 <div id="rules"><span><b class="ice">●</b> &nbsp;Hit the glowing lane</span><span><b class="pink">↔</b> &nbsp;Hit its mirror opposite</span></div>
 <div id="select"><button data-mode="solo">Solo</button><button data-mode="duel">Local duel</button><button data-mode="bot">Adaptive rival</button></div>
 <p id="desc"></p>
 <div id="levels" role="group" aria-label="Difficulty"><button data-level="rookie">Rookie</button><button data-level="pro">Pro</button><button data-level="elite">Elite</button></div>
 <div id="playbar"><input id="tag1" maxlength="4" placeholder="P1" aria-label="Player one tag" autocomplete="off"><input id="tag2" maxlength="4" placeholder="P2" aria-label="Player two tag" autocomplete="off"><button id="start">START RUN &nbsp; ▸</button></div>
-<div id="guide"></div></div>
+<div id="guide"></div><div><button id="learn">Practice 3 cues →</button><button id="cupOpen">Booth cup →</button></div></div>
 <div id="active" hidden><h2 id="cue"></h2><p id="explain"></p><div id="racks"></div><div id="gap" class="mini"></div></div>
-<div id="results" hidden><h2 id="verdict"></h2><div id="cards"></div><button id="replay" class="primary">Rematch</button><button id="home">Change players</button><div id="reset" class="mini"></div></div>
+<div id="results" hidden><h2 id="verdict"></h2><div id="cards"></div><button id="replay" class="primary">Rematch</button><button id="reviewOpen">Review cues ↗</button><button id="home">Change players</button><div id="reset" class="mini"></div></div>
 <aside id="rail"><span id="boardTitle" class="ice">Today’s best</span><div id="board"></div></aside>
-<div id="live" hidden></div><div id="timeBar" hidden></div>
+<section id="wallReview" hidden><div id="wallCue" class="mini ice"></div><h2 id="wallLead"></h2><div id="route"></div><p id="wallPoints"></p></section><div class="tree" id="wallTree"  hidden></div><div id="live" hidden></div><div id="timeBar" hidden></div>
 <div id="cam" hidden><video muted playsinline></video><button id="stopCam">Camera off ×</button></div>
 </section>
 <footer><span id="info">Local scores · No account needed</span><div id="tools"><button id="camera">Hand tracking</button><button id="swipe">Swipe off</button><button id="wall">Spectator screen ↗</button></div></footer>
 </main>
+<dialog id="review" aria-labelledby="reviewTitle">
+<div class="flex"><h2 id="reviewTitle">Match replay</h2><button id="reviewClose">Back</button></div>
+<svg viewBox="0 0 600 150" role="img" aria-label="Cumulative points by cue. First player solid, second dashed."><g id="paths"></g><line id="cursor" y1="2" y2="148" stroke="white" stroke-width="2"/></svg>
+<div class="flex" id="track"><button id="prev" aria-label="Previous cue">‹</button><input type="range" min="0" step="1" id="scrub" aria-label="Cue number"><button id="next" aria-label="Next cue">›</button></div>
+<div class="flex"><span id="stamp"></span><button id="moment"></button></div>
+<div id="signal"></div><div id="margin"></div><div id="lessonMap"></div><div id="breakdown" aria-live="polite"></div>
+</dialog>
+<dialog id="cupBox" aria-labelledby="cupTitle">
+<div class="flex"><h2 id="cupTitle">Booth cup</h2><button id="cupClose">Back</button></div>
+<p id="cupNote" class="mini"></p>
+<div id="setup"><label>Players &nbsp; <select id="size"><option>4</option><option selected>8</option></select></label>
+<p>One keyboard, two players at a time. Enter tags in pairs or keep the defaults. Winners advance. Ties get a replay.</p>
+<div id="seeds"></div><div role="status" id="cupError" class="pink"></div>
+<button class="primary" id="seed">Create bracket ▸</button></div>
+<div id="draw" hidden><div class="tree" id="tree"></div><p id="call"></p>
+<div class="flex"><button class="primary" id="fight"></button><button id="endCup">End cup</button></div></div>
+</dialog>
+<dialog id="trainer" aria-labelledby="lesson">
+<div class="flex"><span id="step" class="mini"></span><button id="learnClose">Back</button></div>
+<h2 id="lesson" aria-live="polite"></h2><p id="instruction"></p>
+<div id="tryKeys"></div><p id="hint" role="status"></p>
+<button id="trainStart" class="primary" hidden>Start run ▸</button>
+</dialog>
 <dialog id="helpBox"><h2>Read the signal</h2><p><b class="ice">● Direct</b> — press the glowing lane. <br><b class="pink">↔ Mirror</b> — press the lane across the center. Swap the outside pair, or swap the inside pair.</p><p>Use A S J K or tap. With swipe enabled, lift your finger on your answer. In a duel, use A S D F and J K L ; on the same keyboard.</p><p>Each hit earns 100–200 points plus 25 for every five consecutive hits, capped at 100 bonus. Early presses, misses and timeouts break the streak and cost up to 50. Both players see the same cues. Space starts and Esc exits.</p><p>Rookie gives you more time. Pro starts at 1.75 seconds. Elite opens with mirror cues and a 1.15 second window. Each mode and difficulty has its own daily leaderboard. Reuse your tag to beat your personal best on this device.</p><button class="primary" id="ok">Got it</button></dialog>
 <dialog id="permission"><h2>Pinch to play</h2><p>Solo only. Move your index finger left or right, then pinch your thumb and index finger together to select a lane. Separate your fingers before the next pinch.</p><p>Loads MediaPipe from jsDelivr and a model from Google. Processing runs in this browser. The game does not record or send camera frames. Turn it off anytime. Keyboard and touch work without a camera.</p><button id="enable" class="primary">Enable camera</button> <button id="cancel">Cancel</button></dialog>
 <dialog id="share"><img alt="Your Mirror Rush scorecard" id="picture" style="display:block;width:100%;max-height:60vh;object-fit:contain"><p style="font-size:13px">You can also right-click or hold the image to save it.</p><div class="flex"><a id="png" class="ice">Download PNG ↓</a><button id="close">Close</button></div></dialog>
@@ -174,7 +264,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let level='pro';
 let state='menu',mode='solo',players=[],bag=[],tile,expected,mirror,deadline,shown,startTime,after,delay,bot,resetAt=0,round=0;
 let rows=[],day='',ghost,ghostAt,ghostScore,lastSend=0,sound=true,ac,swipe=false,flash=0,particles=[],wallLast=0;
-let channel=typeof BroadcastChannel==='function'?new BroadcastChannel('mirror-rush-4'):null;
+let channel=typeof BroadcastChannel==='function'?new BroadcastChannel('mirror-rush-8'):null;
 const text=(id,value)=>$(id).textContent=value;
 const clean=(s,f)=>s.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4)||f;
 const key=()=> 'mr4-'+mode+'-'+level+'-'+day;
@@ -208,23 +298,215 @@ function load(){
  rows=sessionRows.get(key())||[];
  try{let data=localStorage.getItem(key());if(data&&!sessionRows.has(key()))rows=JSON.parse(data).filter(x=>typeof x.name==='string'&&Number.isFinite(x.score)&&Array.isArray(x.splits)).slice(0,8)}catch{text('info','Session scores only')}
  board()
+ if(!wall)post({rows,mode,level})
 }
+// The seed list and completed scores are the sole source of bracket state.
+let cup=null, competing=false;
+function bracket(c){
+ let names=c.names.slice(),stages=[],i=0,next=null;
+ while(names.length>1){
+  let title=({8:'Quarterfinals',4:'Semifinals',2:'Final'})[names.length],games=[],winners=[];
+  for(let j=0;j<names.length;j+=2){
+   const pair=names.slice(j,j+2),scores=c.scores[i],winner=scores?pair[+(scores[1]>scores[0])]:null;
+   const match={pair,scores,winner,title,index:i++};
+   if(!scores&&!next)next=match;
+   games.push(match);winners.push(winner)
+  }
+  stages.push({title,games});names=winners
+ }
+ return {stages,next,champ:names[0]}
+}
+function saveCup(){
+ try{if(cup)sessionStorage.setItem('rushCup',JSON.stringify(cup));else sessionStorage.removeItem('rushCup')}
+ catch{text('info','Bracket available until refresh')}
+ text('cupOpen',cup?'View cup →':'Booth cup →')
+}
+function renderTree(c,root){
+ root.replaceChildren();
+ const {stages,next}=bracket(c);
+ for(const s of stages){
+  let group=document.createElement('section'),title=document.createElement('small');
+  title.textContent=s.title;group.append(title);
+  for(const g of s.games){
+   let box=document.createElement('div');box.className='match'+(g===next?' current':'');
+   g.pair.forEach((name,j)=>{
+    let row=document.createElement('div'),points=document.createElement('b');
+    row.textContent=name||'TBD';points.textContent=g.scores?.[j]??'–';
+    if(name&&name===g.winner)row.className='ice';
+    row.append(points);box.append(row)
+   });group.append(box)
+  }
+  root.append(group)
+ }
+}
+function showCup(){
+ const d=$('cupBox');
+ $('setup').hidden=!!cup;$('draw').hidden=!cup;
+ if(cup){
+  const {next,champ}=bracket(cup);
+  text('cupTitle',champ?champ+' wins the cup!':'Booth cup');
+  text('cupNote',cup.level.toUpperCase()+'  /  '+cup.scores.length+' of '+(cup.names.length-1)+' duels complete');
+  renderTree(cup,$('tree'));
+  $('fight').hidden=!next;
+  if(next)text('fight',next.pair.join(' vs ')+'  ▸');
+  text('call',next?'Left plays A S D F   •   Right plays J K L ;':'Champion  /  '+champ);
+  text('endCup',next?'End cup':'Finish cup');
+  post({tree:cup})
+ }else{
+  text('cupTitle','Booth cup');text('cupNote',level.toUpperCase()+'  /  60 seconds per duel');
+  fieldSize(+$('size').value)
+ }
+ if(!d.open)d.showModal()
+}
+function fieldSize(n){
+ $('seeds').replaceChildren();text('cupError','');
+ for(let i=0;i<n;i++){
+  let label=document.createElement('label'),input=document.createElement('input');
+  label.textContent='0'+(i+1);input.placeholder='P'+(i+1);input.maxLength=4;
+  input.autocomplete='off';label.append(input);$('seeds').append(label)
+ }
+}
+$('cupOpen').onclick=showCup;
+$('cupClose').onclick=()=>$('cupBox').close();
+$('cupBox').onclose=()=>{if(!competing)post({tree:null})};
+$('size').onchange=e=>fieldSize(+e.target.value);
+$('seed').onclick=()=>{
+ let names=Array.from($('seeds').querySelectorAll('input'),x=>clean(x.value,x.placeholder));
+ if(new Set(names).size!==names.length){text('cupError','Use different tags for every player.');return}
+ cup={names,level,scores:[]};saveCup();showCup()
+};
+$('fight').onclick=()=>{
+ if(!cup||!bracket(cup).next)return;
+ competing=true;$('cupBox').close();choose('duel');setLevel(cup.level);
+ const pair=bracket(cup).next.pair;
+ $('tag1').value=pair[0];$('tag2').value=pair[1];start();
+ text('phase','CUP / '+bracket(cup).next.title);post({tree:null});message('CUP / GET READY',pair.join(' vs '))
+};
+$('endCup').onclick=()=>{
+ if(bracket(cup).next&&!confirm('Clear this bracket and all cup progress?'))return;
+ cup=null;saveCup();$('cupBox').close()
+};
+if(!wall){
+ try{
+  const saved=JSON.parse(sessionStorage.getItem('rushCup'));
+  if(saved&&[4,8].includes(saved.names.length)&&saved.names.every(n=>typeof n==='string'&&clean(n,'')===n&&n)&&new Set(saved.names).size===saved.names.length&&Object.hasOwn(levels,saved.level)&&Array.isArray(saved.scores)&&saved.scores.length<saved.names.length&&saved.scores.every(a=>Array.isArray(a)&&a.length===2&&a[0]!==a[1]&&a.every(v=>Number.isSafeInteger(v)&&v>=0)))cup=saved
+ }catch{}
+ if(cup)text('cupOpen','View cup →')
+}
+
+// Keep one snapshot per cue. Two responses on one signal are a single contest.
+let trace=[],latestFeed=null;
+function snapshot(){
+ const last=trace.at(-1);
+ if(!last||last.id!==shown)return;
+ last.scores=players.map(p=>p.score)
+}
+function highlight(a){
+ const duel=a[0].scores.length===2;
+ let best=0,largest=-1,leader=0,turn=-1;
+ a.forEach((r,i)=>{
+  const gap=r.scores[0]-(r.scores[1]||0);
+  const prev=a[i-1]?.scores||[0,0];
+  const swing=Math.abs(gap-prev[0]+(prev[1]||0));
+  if(swing>largest){largest=swing;best=i}
+  if(gap&&leader&&leader!==Math.sign(gap))turn=i;
+  if(gap)leader=Math.sign(gap)
+ });
+ return duel&&turn>=0?[turn,'Last lead change']:[best,duel?'Biggest swing':'Highest scoring cue']
+}
+let replayFrame=null;
+function routeMap(root,lit,target){
+ root.replaceChildren();
+ for(let i=0;i<4;i++){
+  const pad=document.createElement('div'),label=document.createElement('small');
+  pad.className='routePad'+(i===target?' goal':i===lit?' source':'');
+  label.textContent=i===target?(lit===target?'LIT + HIT':'HIT HERE'):i===lit?'LIT':'—';
+  pad.append(String(i+1),label);root.append(pad)
+ }
+}
+function showReview(){
+ const [index,label]=highlight(trace),range=$('scrub');
+ range.max=trace.length-1;range.value=index;
+ text('moment',label+'  /  #'+(index+1));
+ $('moment').onclick=()=>{range.value=index;seek()};
+ const max=Math.max(1,...trace.flatMap(r=>r.scores));
+ const x=i=>12+576*(i+1)/trace.length;
+ $('paths').innerHTML=players.map((p,n)=>{
+  let d='M12 138';
+  trace.forEach((r,i)=>d+=' H'+x(i)+' V'+(138-124*r.scores[n]/max));
+  return '<path d="'+d+'" fill="none" stroke="'+(n?'#ff77ac':'#5cfbea')+'" stroke-width="3" '+(n?'stroke-dasharray="7 4"':'')+'/>'
+ }).join('');
+ function seek(){
+  const i=+range.value,r=trace[i],prior=trace[i-1]?.scores||[0,0];
+  $('cursor').setAttribute('x1',x(i));$('cursor').setAttribute('x2',x(i));
+  text('stamp','Cue '+(i+1)+' / '+trace.length+'  ·  '+(r.t/1000).toFixed(2)+' s');
+  const symbol=r.flip?'↔ Mirror':'● Direct';
+  text('signal',symbol+'   ·   Lane '+(r.lit+1)+' → '+(r.target+1));
+  const lead=pair=>pair[0]===pair[1]?'Tied':players[+(pair[1]>pair[0])].name+' by '+Math.abs(pair[0]-pair[1]);
+  text('margin',players.length===2?lead(prior)+' → '+lead(r.scores):prior[0]+' → '+r.scores[0]+' points');
+  routeMap($('lessonMap'),r.lit,r.target);
+  replayFrame={lit:r.lit,target:r.target,lead:$('margin').textContent,caption:'REPLAY  /  '+$('stamp').textContent+'  /  '+symbol,points:players.map((p,n)=>p.name+'  '+r.scores[n].toLocaleString()).join('   •   ')};
+  post({replayFrame});
+  $('signal').className=r.flip?'pink':'ice';
+  $('breakdown').replaceChildren();
+  players.forEach((p,n)=>{
+   const row=document.createElement('div'),v=r.answers[n],delta=r.scores[n]-prior[n];
+   let action='Round ended';
+   if(v)action=v.key<0?'Timeout':(v.ms<85?'Early':v.key===r.target?'Hit':'Miss')+' · '+v.ms+' ms';
+   if(v&&v.key>=0&&v.key!==r.target)action=(v.ms<85?'Early ':'Miss ')+'L'+(v.key+1)+' · '+v.ms+' ms';
+   const name=document.createElement('b'),pts=document.createElement('b');
+   name.className=n?'pink':'ice';name.textContent=p.name;
+   pts.textContent=r.scores[n].toLocaleString()+' ('+(delta>0?'+':'')+delta+')';
+   row.append(name,action,pts);$('breakdown').append(row)
+  });
+  $('prev').disabled=i===0;$('next').disabled=i===trace.length-1
+ }
+ range.oninput=seek;
+ $('prev').onclick=()=>{range.stepDown();seek()};
+ $('next').onclick=()=>{range.stepUp();seek()};
+ seek();$('review').showModal()
+}
+$('reviewOpen').onclick=showReview;
+$('reviewClose').onclick=()=>$('review').close();
+$('review').onclose=()=>{
+ replayFrame=null;post({replayFrame:null});
+ if(state==='results'){resetAt=performance.now()+20000;post(latestFeed)}
+};
+
 function post(data){channel?.postMessage(data)}
 if(channel)channel.onmessage=e=>{
  let data=e.data;
- if(!wall&&data.sync)post({rows,mode,level});
+ if(!wall&&data.sync){
+  post({rows,mode,level,tree:$('cupBox').open?cup:null});
+  if(state!=='menu'&&latestFeed)post(latestFeed);if(replayFrame)post({replayFrame})
+ }
  if(!wall)return;
+ if('replayFrame' in data||data.live||'tree' in data){
+  const frame=data.replayFrame;
+  $('wallReview').hidden=!frame;
+  if(frame){
+   wallLast=Date.now();text('wallCue',frame.caption);text('wallLead',frame.lead);text('wallPoints',frame.points);
+   routeMap($('route'),frame.lit,frame.target)
+  }
+ }
  if(data.rows){rows=data.rows;mode=data.mode;level=data.level;board()}
+ if('tree' in data){
+  $('wallTree').hidden=!data.tree;$('rail').hidden=!!data.tree;wallLast=0;
+  let next=data.tree&&bracket(data.tree);
+  if(next)renderTree(data.tree,$('wallTree'));
+  text('status',next?(next.champ?'CUP CHAMPION':'UP NEXT / '+next.next.title):'UP NEXT');
+  text('audience',next?(next.champ||next.next.pair.join(' vs ')):'Waiting for players')
+ }
  if(data.live){wallLast=Date.now();text('audience',data.live);text('status',data.status)}
 };
-function message(status,live){post({status,live})}
+function message(status,live){latestFeed={status,live};post(latestFeed)}
 function tone(f,length=.12){
  if(!sound||!ac)return;
  let o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;
  o.connect(g);g.connect(ac.destination);g.gain.value=.075;g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+length);o.start();o.stop(ac.currentTime+length)
 }
 function choose(m){
- mode=m;load();if(m!=='solo')stopCamera();
+ mode=m;load();if(m!=='solo')stopCamera();$('tag1').placeholder=m==='bot'?'YOU':'P1';
  for(let el of document.querySelectorAll('[data-mode]')){el.classList.toggle('active',el.dataset.mode===m);el.setAttribute('aria-pressed',el.dataset.mode===m)}
  $('tag2').hidden=m!=='duel';$('camera').disabled=m!=='solo';
  text('desc',m==='solo'?'Chase today’s leader, one split at a time.':m==='duel'?'One keyboard. Two players. Same signals.':'Race Echo, a local rival that learns your pace.');
@@ -237,8 +519,9 @@ function screen(s){
  $('tools').hidden=s!=='menu';$('help').disabled=s!=='menu';$('clock').hidden=s!=='menu'&&s!=='play';
 }
 function home(){
- if($('share').open)$('share').close();round++;screen('menu');stopCamera();$('tag1').value=$('tag2').value='';text('phase','●  ARCADE / 04');text('clock','60.0');
- $('field').classList.remove('duo');$('racks').replaceChildren();$('cards').replaceChildren();players=[];load();message('UP NEXT','Waiting for players')
+ trace=[];if($('review').open)$('review').close();
+ const resume=competing;competing=false;if($('share').open)$('share').close();round++;screen('menu');stopCamera();$('tag1').value=$('tag2').value='';text('phase','●  ARCADE / 08');text('clock','60.0');
+ $('field').classList.remove('duo');$('racks').replaceChildren();$('cards').replaceChildren();players=[];load();message('UP NEXT','Waiting for players');if(resume)showCup()
 }
 function rack(p,n){
  let r=document.createElement('div');r.className='rack';
@@ -260,15 +543,18 @@ function rack(p,n){
 }
 function start(){
  if(wall||!['menu','results'].includes(state))return;
+ if(competing&&state==='results'){home();return}
+ $('home').hidden=competing;text('replay',competing?'View bracket':'Rematch');
  if(sound&&window.AudioContext){try{ac??=new AudioContext();ac.resume()}catch{}}
  let names=state==='results'?players.map(p=>p.name):[clean($('tag1').value,'P1'),clean($('tag2').value,'P2')];
+ if(mode==='bot'&&names[0]==='ECHO')names[0]='P1';
  if(names[0]===names[1])names[1]=names[0]==='P2'?'P1':'P2';
  load();ghost=rows[0];ghostAt=ghostScore=0;round++;bag=[];delay=levels[level].open;after=0;lastSend=0;
  players=[player(names[0],mode==='duel'?'ASDF':'ASJK')];
  if(mode!=='solo')players.push(player(mode==='bot'?'ECHO':names[1],mode==='bot'?'ECHO':'JKL;'));
  $('racks').replaceChildren();players.forEach(rack);$('field').classList.toggle('duo',players.length===2);
- screen('count');text('phase',level+' / '+(mode==='duel'?'LOCAL DUEL':mode==='solo'?'SOLO':'ADAPTIVE RIVAL'));text('explain','Hands ready');text('gap','');text('cue','3');$('cue').className='ice';tone(330);
- startTime=performance.now()+3000;
+ screen('count');text('phase',level+' / '+(mode==='duel'?'LOCAL DUEL':mode==='solo'?'SOLO':'ADAPTIVE RIVAL'));text('explain',mode==='duel'?'Left • A S D F    /    Right • J K L ;':'A S J K  •  or tap a lane');text('gap','');text('cue','3');$('cue').className='ice';tone(330);
+ trace=[];message('GET READY',players.map(p=>p.name).join(' vs '));startTime=performance.now()+3000;
 }
 function cue(now){
  if(!bag.length)bag=nextBag(level==='elite'||now-startTime>=5000);
@@ -277,11 +563,14 @@ function cue(now){
  for(let p of players){
   p.locked=false;let pad=p.pads[tile%4];pad.style.setProperty('--signal',mirror?'var(--rose)':'var(--ice)');pad.classList.add('lit');pad.firstChild.textContent=mirror?'↔':'●'
  }
+ trace.push({id:shown,t:Math.round(shown-startTime),lit:tile%4,target:expected,flip:mirror,answers:[],scores:players.map(p=>p.score)});
  if(mode==='bot')bot=rivalPlan(players[0],mirror,level)
 }
 function answer(n,i,t){
  const p=players[n];if(!p||p.locked)return;
  let ms=Math.round(t-shown),out=record(p,i,expected,ms,mirror,Math.round(t-startTime));
+ const event=trace.at(-1);
+ if(event){event.answers[n]={key:i,ms};snapshot()}
  p.rack.querySelector('b').textContent=p.score.toLocaleString();p.rack.querySelector('small').textContent=p.chain+'×';
  const feedback=p.rack.querySelector('.feedback');
  feedback.textContent=out.good?'+'+out.change+'   ·   '+ms+' ms':(i<0?'Timeout':ms<85?'Too early':'Miss')+'   ·   '+(n===1&&mode==='bot'?'Echo':p.keys[expected])+'   '+out.change;
@@ -303,14 +592,19 @@ function advance(now){
   screen('play');startTime=now;tone(880);cue(now)
  }
  if(state==='results'){
-  if(now>=resetAt)home();else text('reset','Next player in '+Math.ceil((resetAt-now)/1000)+'s');return
+  if($('review').open||$('share').open){text('reset','');return}
+  if(now>=resetAt)home();else text('reset',(competing?'Bracket in ':'Next player in ')+Math.ceil((resetAt-now)/1000)+'s');return
  }
  if(state!=='play')return;
  const elapsed=now-startTime,remaining=60000-elapsed;
+ // Resolve by scheduled response time, even when the next frame crosses the buzzer.
+ const due=mode==='bot'?shown+bot.lag:Infinity;
+ if(!after&&due<Math.min(deadline,startTime+60000)&&now>=due&&!players[1].locked)
+  answer(1,bot.mistake?(expected+1)%4:expected,due);
  if(remaining<=0){finish();return}
  if(after){if(now>=after)cue(now)}
  else{
-  if(mode==='bot'&&!players[1].locked&&shown+bot.lag<deadline&&now>=shown+bot.lag)answer(1,bot.mistake?(expected+1)%4:expected,shown+bot.lag);
+
   if(now>=deadline)players.forEach((p,n)=>{if(!p.locked)answer(n,-1,now)})
  }
  if(now-lastSend<50)return;lastSend=now;
@@ -321,8 +615,18 @@ function advance(now){
  message(Math.ceil(remaining/1000)+' SEC   /   '+$('gap').textContent,players.map(p=>p.name+'  '+p.score).join('   •   '))
 }
 function finish(){
+ if(trace.length&&!trace.at(-1).answers.length)trace.pop();
+ $('reviewOpen').hidden=!trace.length;
  screen('results');resetAt=performance.now()+20000;stopCamera();tone(780,.35);
- const winner=players.length===1?'RUN COMPLETE':players[0].score===players[1].score?'DRAW':players[players[0].score>players[1].score?0:1].name+' WINS';
+ let winner=players.length===1?'RUN COMPLETE':players[0].score===players[1].score?'DRAW':players[players[0].score>players[1].score?0:1].name+' WINS';
+ if(competing){
+  if(winner==='DRAW')winner='DRAW • REPLAY';
+  else{
+   cup.scores.push(players.map(p=>p.score));saveCup();
+   const {champ}=bracket(cup);
+   if(champ){winner=champ+' WINS THE CUP';[523,659,784,1046].forEach((hz,i)=>setTimeout(()=>{if(state==='results'&&competing){tone(hz,.28);burst($('verdict'))}},160*i))}
+  }
+ }
  text('phase',level+' / FINAL SCORE');text('verdict',winner);$('cards').replaceChildren();load();
  players.forEach((p,n)=>{
   let m=metrics(p),card=document.createElement('div');card.className='card';
@@ -433,6 +737,48 @@ $('close').onclick=()=>$('share').close();
 $('share').onclose=()=>{if(state==='results')resetAt=performance.now()+14000};
 $('stopCam').onclick=()=>{stopCamera();text('info','Camera off')};
 $('camera').onclick=()=>$('permission').showModal();$('enable').onclick=camera;$('cancel').onclick=()=>$('permission').close();
+// Practice has its own input path. It never calls record() or writes scores.
+const trainer=$('trainer'), lessons=[[1,false],[0,true],[2,true]];
+let step=0,practiceKeys;
+function teach(){
+ const done=step===lessons.length;
+ text('step',done?'Practice complete':'Practice   '+(step+1)+' / 3   ·   No timer');
+ $('tryKeys').replaceChildren();$('trainStart').hidden=!done;
+ if(done){
+  text('lesson','Ready to play?');$('lesson').className='ice';
+  text('instruction',mode==='duel'?'P1 uses A S D F. P2 uses J K L and semicolon. Both see the same signal.':'Cyan follows the light. Pink flips the lane.');
+  text('hint','All 3 cues complete. Practice scores stay off the board.');
+  $('trainStart').focus();return
+ }
+ const [lit,flip]=lessons[step];
+ const target=flip?3-lit:lit;
+ $('lesson').className=flip?'pink':'ice';text('lesson',flip?'↔ Mirror':'● Direct');
+ text('instruction',flip?'Hit the lane across the center.':'Hit the glowing lane.');
+ text('hint',step===0?'Tap a lane or press its key.':step===1?'Correct! Now swap the outside pair.':'Correct! Now try the inside pair.');
+ $('tryKeys').style.setProperty('--tone',flip?'var(--rose)':'var(--ice)');
+ Array.from(practiceKeys).forEach((key,i)=>{
+  const btn=document.createElement('button'),mark=document.createElement('b');
+  mark.textContent=i===lit?(flip?'↔':'●'):'◇';btn.append(mark,key);
+  btn.classList.toggle('lit',i===lit);btn.setAttribute('aria-label',key+(i===lit?' illuminated':''));
+  btn.onclick=()=>{
+   if(i!==target){text('hint',flip?'Mirror swaps '+practiceKeys[lit]+' with '+practiceKeys[target]+'. Try '+practiceKeys[target]+'.':'Follow the light. Try '+practiceKeys[target]+'.');return}
+   step++;teach()
+  };
+  $('tryKeys').append(btn)
+ })
+}
+$('learn').onclick=()=>{
+ if(state!=='menu'||wall)return;
+ step=0;practiceKeys=mode==='duel'?'ASDF':'ASJK';
+ trainer.showModal();teach()
+};
+trainer.onkeydown=e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.key.length!==1)return;
+ const i=practiceKeys.indexOf(e.key.toUpperCase());
+ if(i>=0){e.preventDefault();e.stopPropagation();$('tryKeys').children[i]?.click()}
+};
+$('learnClose').onclick=()=>trainer.close();
+$('trainStart').onclick=()=>{trainer.close();start()};
 $('help').onclick=()=>$('helpBox').showModal();$('ok').onclick=()=>$('helpBox').close();
 $('audio').onclick=()=>{sound=!sound;text('audio',sound?'Sound on':'Muted')};
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{text('info','Use the browser full screen shortcut')}};
@@ -444,7 +790,8 @@ for(const b of document.querySelectorAll('[data-level]'))b.onclick=()=>setLevel(
 for(let e of document.querySelectorAll('[data-mode]'))e.onclick=()=>choose(e.dataset.mode);
 onkeydown=e=>{
  if(wall||e.repeat||e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]'))return;
- if(e.key==='Escape'){home();return}
+ if(e.key==='Escape'){e.preventDefault();home();return}
+ if(e.code==='Space'&&e.target.tagName==='BUTTON'&&e.target.getClientRects().length)return;
  if(e.code==='Space'||(e.key==='Enter'&&e.target.tagName==='INPUT')){e.preventDefault();start();return}
  if(state!=='play'||e.key.length!==1)return;
  players.forEach((p,i)=>{let k=p.keys.indexOf(e.key.toUpperCase());if(k>=0)input(i,k)})
@@ -455,10 +802,11 @@ load();new ResizeObserver(resize).observe(scene);resize();
 if(wall){
  document.body.classList.add('wall');$('live').hidden=false;$('live').innerHTML='<small id="status">UP NEXT</small><h2 id="audience">Waiting for players</h2>';
  $('field').insertBefore($('live'),$('rail'));post({sync:true})
-}else{choose('solo');setLevel('pro');screen('menu')}
+}else{choose('solo');setLevel('pro');screen('menu');post({tree:null})}
 setInterval(()=>{
  if(day!==new Date().toDateString())load();
- if(wall&&wallLast&&Date.now()-wallLast>23000){text('status','UP NEXT');text('audience','Waiting for players');wallLast=0}
+ if(!wall&&state==='results'&&latestFeed){post(replayFrame?{replayFrame}:latestFeed)}
+ if(wall&&wallLast&&Date.now()-wallLast>23000){$('wallReview').hidden=true;text('status','UP NEXT');text('audience','Waiting for players');wallLast=0}
 },3000);
 function frame(now){requestAnimationFrame(frame);if(!wall){advance(now);hand(now)}draw(now)}
 requestAnimationFrame(frame)

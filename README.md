@@ -1,4 +1,4 @@
-# Reflex Arena · Mirror Rush
+# Reflex Arena · Mirror Rush V8
 
 A 60-second reaction game for a live event booth. Hit the glowing lane on a cyan cue. On a pink cue, flip the board in your head and hit the opposite lane. If the far left lights up pink, hit the far right.
 
@@ -46,3 +46,35 @@ For static hosting, publish the contents of `dist`. Netlify reads the publish di
 ## License
 
 [MIT](LICENSE). Optional third-party libraries and model files remain subject to their respective licenses.
+
+## Practice check
+
+Open Practice 3 cues. Try an incorrect answer first and check that the hint explains the swap. Finish with S, K, S in Solo or S, F, S in Local Duel. Practice has no timer and creates no score. Try switching modes and difficulties with the spectator window already open. The displayed board should update immediately.
+
+For optional browser regression tests, install Python Playwright and its Chromium browser. Run the local server above and use a second terminal to run `python booth_test.py http://127.0.0.1:8080/`.
+
+### Booth trial
+
+Invite five first-time players. Let each try the game without coaching. Note whether they can explain pink after the practice, whether they complete a round, and whether they choose a rematch. Ask the next person in line who is leading while the match is in progress. Report actual counts and one change made in response. No names or contact information needed.
+
+## Booth cup
+
+Choose a difficulty, open **Booth cup**, and choose four or eight players. Fill the slots in pairs or leave the defaults. Create the bracket and start the highlighted matchup. First player uses A S D F and second player uses J K L and semicolon. Each duel runs for 60 seconds. Allow at least 3 minutes for four players or 7 minutes for eight, plus handoffs, countdowns and tie replays. Cup matches also count on the daily duel board.
+
+Open the spectator screen before entering the cup to show the bracket between matches. Press Escape during a duel to abandon that attempt. A tie repeats the pairing. Use View bracket after a match, or wait 20 seconds. Reloading the same tab retains completed results if session storage is available. Reopen View cup to continue. Finish cup clears the bracket. Use one controller tab per booth.
+
+## Reproduce the timing checks
+
+Run `node test.cjs` in WebStorm. See [the workflow story](AI_SHOWCASE.md) for the clock boundary test. For browser checks, use Python with Playwright and Chromium. Run `python finish_test.py`, `python cup_test.py` and `python booth_test.py` from the project root. The tournament test injects responses and advances the game clock. It checks the interface and bracket logic without waiting a minute per round. These are automated tests. No audience turnout or human playtest results are claimed.
+
+## Match replay
+
+Choose Review cues from the results screen. The solid line tracks the first player and the dashed line tracks the second. Use the arrows or slider to inspect each cue. The highlighted moment returns to the final lead change, the largest change in the score gap if nobody overtook, or the highest scoring cue in Solo. Only the last round is held in memory. The countdown pauses during review and restarts at 20 seconds when you close it.
+
+Run `python replay_test.py` to reproduce a wall refresh and inspect an 18-cue comeback. Run `python timed_test.py` for a full 60-second keyboard duel plus countdown and bracket handoff. The latter uses real time and requires a foreground browser page with responsive rendering. Both tests simulate players. Browser checks used Chromium, including a mobile viewport. Camera input and physical phones require separate testing.
+
+## V8 spectator replay
+
+Open Spectator screen from the controller before starting a match. After a game, choose Review cues and move the slider. Both displays show the signal and the required lane. The audience can see how the lead changed. Close the replay to return to the result. During a review or while saving a card, the host controls the handoff. Close the dialog to restart the return timer.
+
+For an automated check, install Playwright with `python -m pip install playwright` and `python -m playwright install chromium`. Run the scripts separately from this directory. The replay test includes refreshing the second window mid-review. The tests do not require a camera.

@@ -45,4 +45,42 @@ assert.equal(best('solo','elite',800)[1],'New best  800');
 assert.equal(best('duel','rookie',250)[1],'New best  250');
 assert.equal(best('solo','rookie',100)[1],'Best  500');
 assert.equal(new Set(['solo','duel','bot'].flatMap(m=>Object.keys(levels).map(l=>best(m,l,0)[0]))).size,9);
-console.log('V4 passed: 3 difficulty curves, 9 boards, personal bests, mirror timing and CSS default.');
+console.log('V5 passed: 3 difficulty curves, 9 boards, personal bests, mirror timing and CSS default.');
+
+// Run the production frame handler with a controlled clock and no renderer.
+function atBuzzer(lag,windowMs=900){
+ const frameCode=html.slice(html.indexOf('function advance(now)'),html.indexOf('function finish()'));
+ const events=[];
+ const context={state:'play',mode:'bot',startTime:0,shown:59500,deadline:59500+windowMs,
+   after:0,expected:2,bot:{lag,mistake:false},players:[{}, {locked:false}],
+   answer:(n,i,t)=>events.push([n,i,t]),finish:()=>events.push('finish')};
+ vm.runInNewContext(frameCode+';advance(60010)',context);
+ return events;
+}
+assert.deepEqual(atBuzzer(499),[[1,2,59999],'finish']);
+assert.deepEqual(atBuzzer(500),['finish']);
+assert.deepEqual(atBuzzer(501),['finish']);
+assert.deepEqual(atBuzzer(499,499),['finish']);
+console.log('V6 passed: last valid response, buzzer, late response and cue expiry.');
+
+// Debug the exact cue where a streak bonus changes who leads.
+const pickMoment=vm.runInNewContext(html.slice(html.indexOf('function highlight('),html.indexOf('function showReview('))+';highlight');
+const rivals=[player('ACE','ASDF'),player('NOVA','JKL;')],history=[];
+for(let cueNumber=1;cueNumber<=18;cueNumber++){
+ rivals.forEach((p,n)=>{
+  p.locked=false;
+  const miss=cueNumber===(n?6:10);
+  record(p,miss?1:0,0,n?280:320,false,cueNumber*1200);
+ });
+ const scores=rivals.map(p=>p.score);
+ const margin=scores[0]-scores[1];
+ history.push({scores,margin});
+}
+const [idx,reason]=pickMoment(history);
+assert.equal(idx+1,13);
+assert.equal(reason,'Last lead change');
+assert.equal(history[11].margin,6);
+assert.equal(history[12].margin,-23);
+assert.equal(pickMoment([{scores:[10,10]},{scores:[50,10]}])[1],'Biggest swing');
+assert.equal(pickMoment([{scores:[10]},{scores:[50]}])[0],1);
+console.log('V7 replay passed. Cue 13 changed ACE +6 to NOVA +23.');
